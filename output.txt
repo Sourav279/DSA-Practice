@@ -1,1 +1,1 @@
-Height of this binary tree is: 4
+Balanced Binary tree

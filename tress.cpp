@@ -239,9 +239,18 @@ int main()
     TreeNode *root = buildTree(arr);
 
     Solution obj;
-    int ans = obj.height_of_binary_tree(root);
+    int ans = obj.checkWhetheritIsBalancedBinaryTree(root);
+    if (ans == -1)
+    {
+        cout << "Not a Balanced Binary tree";
+    }
+    else
+    {
+        cout << "Balanced Binary tree";
+    }
+    // int ans = obj.height_of_binary_tree(root);
     // int ans = obj.height_of_binary_tree_recursive(root);
-    cout << "Height of this binary tree is: " << ans;
+    // cout << "Height of this binary tree is: " << ans;
     // obj.all_pre_in_post_Traversels(root);
 
     return 0;
