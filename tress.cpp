@@ -19,17 +19,145 @@ using namespace std;
 
 // Same as class but The only default difference is that members of a struct are public by default, while members of a class are private by default.
 // Declaration of Node
+// struct TreeNode
+// {
+//     int data;
+//     TreeNode *left;
+//     TreeNode *right;
+
+//     TreeNode(int value)
+//     {
+//         data = value;
+//         left = nullptr;
+//         right = nullptr;
+//     }
+// };
+
 struct TreeNode
 {
-    int data;
+    int val;
     TreeNode *left;
     TreeNode *right;
+    TreeNode() : val(0), left(nullptr), right(nullptr) {}
+    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
+    TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
+};
 
-    TreeNode(int value)
+class PreTraverseSolution
+{
+public:
+    void pretraverse(TreeNode *root, vector<int> &arr)
     {
-        data = value;
-        left = nullptr;
-        right = nullptr;
+        if (root == nullptr)
+        {
+            return;
+        }
+        arr.push_back(root->val);
+        pretraverse(root->left, arr);
+        pretraverse(root->right, arr);
+    }
+
+    vector<int> preorderTraversal(TreeNode *root)
+    {
+        vector<int> ans;
+        pretraverse(root, ans);
+        return ans;
+    }
+};
+
+TreeNode *buildTree(vector<int> &arr)
+{
+    if (arr.empty() || arr[0] == -1)
+        return nullptr;
+
+    TreeNode *root = new TreeNode(arr[0]);
+    queue<TreeNode *> q;
+    q.push(root);
+
+    int i = 1;
+
+    while (!q.empty() && i < arr.size())
+    {
+        TreeNode *curr = q.front();
+        q.pop();
+
+        if (arr[i] != -1)
+        {
+            curr->left = new TreeNode(arr[i]);
+            q.push(curr->left);
+        }
+        i++;
+
+        if (i < arr.size() && arr[i] != -1)
+        {
+            curr->right = new TreeNode(arr[i]);
+            q.push(curr->right);
+        }
+        i++;
+    }
+
+    return root;
+}
+
+class Solution
+{
+public:
+    void all_pre_in_post_Traversels(TreeNode *root)
+    {
+        vector<int> pre, in, post;
+        stack<pair<TreeNode *, int>> st;
+        if (root == nullptr)
+            return;
+        st.push({root, 1});
+        while (!st.empty())
+        {
+            pair<TreeNode *, int> it = st.top();
+            st.pop();
+
+            if (it.second == 1)
+            {
+                pre.push_back(it.first->val);
+                it.second++;
+                st.push(it);
+                if (it.first->left != nullptr)
+                {
+                    st.push({it.first->left, 1});
+                }
+            }
+
+            else if (it.second == 2)
+            {
+                in.push_back(it.first->val);
+                it.second++;
+                st.push(it);
+                if (it.first->right != nullptr)
+                {
+                    st.push({it.first->right, 1});
+                }
+            }
+            else if (it.second == 3)
+            {
+                post.push_back(it.first->val);
+            }
+        }
+
+        cout << "preorder: " << endl;
+        for (auto i : pre)
+        {
+            cout << i << " ";
+        }
+        cout << endl;
+        cout << "inorder: " << endl;
+        for (auto i : in)
+        {
+            cout << i << " ";
+        }
+        cout << endl;
+        cout << "postorder: " << endl;
+        for (auto i : post)
+        {
+            cout << i << " ";
+        }
     }
 };
 
@@ -48,8 +176,18 @@ int main()
     // int ans = Search_Element_in_Rotated_Sorted_Array(array, n, k);
     // cout << "The index of the element in the rotated sorted array is: " << ans;
 
-    int x = 10;
-    int *y = &x;
-    cout << x << " " << y << " " << *y;
+    int n;
+    cin >> n;
+    vector<int> arr(n);
+    for (int i = 0; i < n; i++)
+    {
+        cin >> arr[i];
+    }
+
+    TreeNode *root = buildTree(arr);
+
+    Solution obj;
+    obj.all_pre_in_post_Traversels(root);
+
     return 0;
 }
