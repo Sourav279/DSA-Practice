@@ -159,6 +159,58 @@ public:
             cout << i << " ";
         }
     }
+
+    int height_of_binary_tree_recursive(TreeNode *root)
+    {
+        // Time Complexity = O(n)
+        // Space Complexity = O(n)
+        if (root == nullptr)
+            return 0;
+        int lh = height_of_binary_tree_recursive(root->left);
+        int rh = height_of_binary_tree_recursive(root->right);
+        return 1 + max(lh, rh);
+    }
+
+    int height_of_binary_tree(TreeNode *root)
+    {
+        // Time Complexity = O(n)
+        // Space Complexity = O(n)
+        int ans = 0;
+        if (root == nullptr)
+            return ans;
+        queue<TreeNode *> q;
+        q.push(root);
+        while (!q.empty())
+        {
+            ans++;
+            int n = q.size();
+            for (int i = 0; i < n; i++)
+            {
+                TreeNode *curr = q.front();
+                q.pop();
+                if (curr->left != nullptr)
+                    q.push(curr->left);
+                if (curr->right != nullptr)
+                    q.push(curr->right);
+            }
+        }
+        return ans;
+    }
+
+    int checkWhetheritIsBalancedBinaryTree(TreeNode *root)
+    {
+        // Time Complexity = O(n)
+        // Space Complexity = O(n)
+        if (root == nullptr)
+            return 0;
+        int lh = checkWhetheritIsBalancedBinaryTree(root->left);
+        int rh = checkWhetheritIsBalancedBinaryTree(root->right);
+        if (lh == -1 || rh == -1)
+            return -1;
+        if (abs(lh - rh) > 1)
+            return -1;
+        return 1 + max(lh, rh);
+    }
 };
 
 int main()
@@ -187,7 +239,10 @@ int main()
     TreeNode *root = buildTree(arr);
 
     Solution obj;
-    obj.all_pre_in_post_Traversels(root);
+    int ans = obj.height_of_binary_tree(root);
+    // int ans = obj.height_of_binary_tree_recursive(root);
+    cout << "Height of this binary tree is: " << ans;
+    // obj.all_pre_in_post_Traversels(root);
 
     return 0;
 }
