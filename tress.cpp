@@ -223,6 +223,35 @@ public:
 
         return {1 + max(lh.first, rh.first), max(diameter, lh.first + rh.first)};
     }
+
+    int maxPathSum(TreeNode *root, int &maxi)
+    {
+
+        // Base case: An empty subtree contributes 0.
+        if (root == nullptr)
+            return 0;
+
+        // Calculate maximum path sum from left and right subtrees.
+        int lsum = maxPathSum(root->left, maxi);
+        int rsum = maxPathSum(root->right, maxi);
+
+        // Ignore negative contributions because including them
+        // would decrease the path sum.
+        lsum = max(0, lsum);
+        rsum = max(0, rsum);
+
+        // Maximum path passing through the current node.
+        // This path can include both left and right subtrees.
+        int currentPath = lsum + rsum + root->val;
+
+        // Update the global maximum path sum.
+        maxi = max(maxi, currentPath);
+
+        // Return the maximum one-sided path sum to the parent.
+        // We cannot return both branches because that would
+        // create a fork, which cannot be extended as a single path.
+        return root->val + max(lsum, rsum);
+    }
 };
 
 int main()
@@ -251,8 +280,16 @@ int main()
     TreeNode *root = buildTree(arr);
 
     Solution obj;
-    pair<int, int> ans = obj.DiameterOfBinaryTree(root, 0);
-    cout << "Diameter of Binary Tree: " << ans.second;
+
+    // INT_MIN handles trees containing only negative values.
+    int ans = INT_MIN;
+
+    obj.maxPathSum(root, ans);
+
+    cout << "Maximum Path Sum of Binary Tree: " << ans;
+
+    // pair<int, int> ans = obj.DiameterOfBinaryTree(root, 0);
+    // cout << "Diameter of Binary Tree: " << ans.second;
     // int ans = obj.checkWhetheritIsBalancedBinaryTree(root);
     // if (ans == -1)
     // {
