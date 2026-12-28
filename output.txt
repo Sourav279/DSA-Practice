@@ -1,1 +1,1 @@
-Balanced Binary tree
+Diameter of Binary Tree: 6

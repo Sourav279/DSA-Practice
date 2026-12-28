@@ -211,6 +211,18 @@ public:
             return -1;
         return 1 + max(lh, rh);
     }
+
+    pair<int, int> DiameterOfBinaryTree(TreeNode *root, int diameter)
+    {
+        // Time Complexity = O(n)
+        // Space Complexity = O(n)
+        if (root == nullptr)
+            return {0, 0};
+        pair<int, int> lh = DiameterOfBinaryTree(root->left, diameter);
+        pair<int, int> rh = DiameterOfBinaryTree(root->right, diameter);
+
+        return {1 + max(lh.first, rh.first), max(diameter, lh.first + rh.first)};
+    }
 };
 
 int main()
@@ -239,15 +251,17 @@ int main()
     TreeNode *root = buildTree(arr);
 
     Solution obj;
-    int ans = obj.checkWhetheritIsBalancedBinaryTree(root);
-    if (ans == -1)
-    {
-        cout << "Not a Balanced Binary tree";
-    }
-    else
-    {
-        cout << "Balanced Binary tree";
-    }
+    pair<int, int> ans = obj.DiameterOfBinaryTree(root, 0);
+    cout << "Diameter of Binary Tree: " << ans.second;
+    // int ans = obj.checkWhetheritIsBalancedBinaryTree(root);
+    // if (ans == -1)
+    // {
+    //     cout << "Not a Balanced Binary tree";
+    // }
+    // else
+    // {
+    //     cout << "Balanced Binary tree";
+    // }
     // int ans = obj.height_of_binary_tree(root);
     // int ans = obj.height_of_binary_tree_recursive(root);
     // cout << "Height of this binary tree is: " << ans;
