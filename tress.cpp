@@ -270,6 +270,66 @@ public:
                isBinaryTreeIdentical(root1->left, root2->left) &&
                isBinaryTreeIdentical(root1->right, root2->right);
     }
+
+    vector<vector<int>> zigzagLevelOrder(TreeNode *root)
+    {
+
+        // Stores the final zigzag level-order traversal.
+        vector<vector<int>> result;
+
+        // If the tree is empty, return an empty result.
+        if (root == nullptr)
+            return result;
+
+        // Queue is used to perform level-order traversal (BFS).
+        queue<TreeNode *> q;
+        q.push(root);
+
+        // Controls the direction in which nodes are stored at each level.
+        // true  -> Left to Right
+        // false -> Right to Left
+        bool leftToRight = true;
+
+        while (!q.empty())
+        {
+
+            // Number of nodes present at the current level.
+            int levelSize = q.size();
+
+            // Create a vector to store all nodes of the current level.
+            vector<int> currentLevel(levelSize);
+
+            for (int i = 0; i < levelSize; i++)
+            {
+
+                // Get and remove the front node from the queue.
+                TreeNode *currentNode = q.front();
+                q.pop();
+
+                // Decide the index based on the current traversal direction.
+                // Left to Right: store at index i.
+                // Right to Left: store at index levelSize - 1 - i.
+                int index = leftToRight ? i : levelSize - 1 - i;
+
+                currentLevel[index] = currentNode->val;
+
+                // Add left and right children for processing at the next level.
+                if (currentNode->left != nullptr)
+                    q.push(currentNode->left);
+
+                if (currentNode->right != nullptr)
+                    q.push(currentNode->right);
+            }
+
+            // Reverse the traversal direction for the next level.
+            leftToRight = !leftToRight;
+
+            // Add the completed level to the final result.
+            result.push_back(currentLevel);
+        }
+
+        return result;
+    }
 };
 
 int main()
@@ -289,25 +349,46 @@ int main()
 
     int n;
     cin >> n;
-    vector<string> arr1(n), arr2(n);
+
+    vector<string> arr(n);
     for (int i = 0; i < n; i++)
     {
-        cin >> arr1[i];
-    }
-    for (int i = 0; i < n; i++)
-    {
-        cin >> arr2[i];
+        cin >> arr[i];
     }
 
-    TreeNode *root1 = buildTree(arr1);
-    TreeNode *root2 = buildTree(arr2);
+    TreeNode *root = buildTree(arr);
 
     Solution obj;
-    bool ans = obj.isBinaryTreeIdentical(root1, root2);
-    if (ans)
-        cout << "Both trees are identical.";
-    else
-        cout << "Both trees are not identical.";
+    vector<vector<int>> ans = obj.zigzagLevelOrder(root);
+
+    for (int i = 0; i < ans.size(); i++)
+    {
+        for (auto j : ans[i])
+        {
+            cout << j << " ";
+        }
+        cout << endl;
+    }
+
+    // vector<string> arr1(n), arr2(n);
+    // for (int i = 0; i < n; i++)
+    // {
+    //     cin >> arr1[i];
+    // }
+    // for (int i = 0; i < n; i++)
+    // {
+    //     cin >> arr2[i];
+    // }
+
+    // TreeNode *root1 = buildTree(arr1);
+    // TreeNode *root2 = buildTree(arr2);
+
+    // Solution obj;
+    // bool ans = obj.isBinaryTreeIdentical(root1, root2);
+    // if (ans)
+    //     cout << "Both trees are identical.";
+    // else
+    //     cout << "Both trees are not identical.";
 
     // // INT_MIN handles trees containing only negative values.
     // int ans = INT_MIN;
