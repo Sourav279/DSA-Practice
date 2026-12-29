@@ -273,6 +273,8 @@ public:
 
     vector<vector<int>> zigzagLevelOrder(TreeNode *root)
     {
+        // TC = O(N);
+        // SC = O(N);
 
         // Stores the final zigzag level-order traversal.
         vector<vector<int>> result;
