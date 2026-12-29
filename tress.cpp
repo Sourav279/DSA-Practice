@@ -65,12 +65,12 @@ public:
     }
 };
 
-TreeNode *buildTree(vector<int> &arr)
+TreeNode *buildTree(vector<string> &arr)
 {
-    if (arr.empty() || arr[0] == -1)
+    if (arr.empty() || arr[0] == "NULL")
         return nullptr;
 
-    TreeNode *root = new TreeNode(arr[0]);
+    TreeNode *root = new TreeNode(stoi(arr[0]));
     queue<TreeNode *> q;
     q.push(root);
 
@@ -81,16 +81,18 @@ TreeNode *buildTree(vector<int> &arr)
         TreeNode *curr = q.front();
         q.pop();
 
-        if (arr[i] != -1)
+        // Left child
+        if (arr[i] != "NULL")
         {
-            curr->left = new TreeNode(arr[i]);
+            curr->left = new TreeNode(stoi(arr[i]));
             q.push(curr->left);
         }
         i++;
 
-        if (i < arr.size() && arr[i] != -1)
+        // Right child
+        if (i < arr.size() && arr[i] != "NULL")
         {
-            curr->right = new TreeNode(arr[i]);
+            curr->right = new TreeNode(stoi(arr[i]));
             q.push(curr->right);
         }
         i++;
@@ -98,7 +100,6 @@ TreeNode *buildTree(vector<int> &arr)
 
     return root;
 }
-
 class Solution
 {
 public:
@@ -252,6 +253,23 @@ public:
         // create a fork, which cannot be extended as a single path.
         return root->val + max(lsum, rsum);
     }
+
+    bool isBinaryTreeIdentical(TreeNode *root1, TreeNode *root2)
+    {
+        // If either node is NULL, both must be NULL.
+        if (root1 == nullptr || root2 == nullptr)
+        {
+            return root1 == root2;
+        }
+
+        // Check:
+        // 1. Current node values are equal.
+        // 2. Left subtrees are identical.
+        // 3. Right subtrees are identical.
+        return (root1->val == root2->val) &&
+               isBinaryTreeIdentical(root1->left, root2->left) &&
+               isBinaryTreeIdentical(root1->right, root2->right);
+    }
 };
 
 int main()
@@ -271,22 +289,32 @@ int main()
 
     int n;
     cin >> n;
-    vector<int> arr(n);
+    vector<string> arr1(n), arr2(n);
     for (int i = 0; i < n; i++)
     {
-        cin >> arr[i];
+        cin >> arr1[i];
+    }
+    for (int i = 0; i < n; i++)
+    {
+        cin >> arr2[i];
     }
 
-    TreeNode *root = buildTree(arr);
+    TreeNode *root1 = buildTree(arr1);
+    TreeNode *root2 = buildTree(arr2);
 
     Solution obj;
+    bool ans = obj.isBinaryTreeIdentical(root1, root2);
+    if (ans)
+        cout << "Both trees are identical.";
+    else
+        cout << "Both trees are not identical.";
 
-    // INT_MIN handles trees containing only negative values.
-    int ans = INT_MIN;
+    // // INT_MIN handles trees containing only negative values.
+    // int ans = INT_MIN;
 
-    obj.maxPathSum(root, ans);
+    // obj.maxPathSum(root, ans);
 
-    cout << "Maximum Path Sum of Binary Tree: " << ans;
+    // cout << "Maximum Path Sum of Binary Tree: " << ans;
 
     // pair<int, int> ans = obj.DiameterOfBinaryTree(root, 0);
     // cout << "Diameter of Binary Tree: " << ans.second;

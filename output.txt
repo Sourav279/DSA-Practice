@@ -1,1 +1,1 @@
-Maximum Path Sum of Binary Tree: 11
+Both trees are identical.
